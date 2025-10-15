@@ -1,0 +1,25 @@
+.weekdayTitle {
+  font-weight: 700;
+  font-size: 17px;
+  padding: 15px 15px 0 15px;
+  color: rgb(1, 37, 116);
+}
+
+.weekdayContent {
+  display: grid;
+  font-weight: 500;
+  font-size: 11px;
+  padding: 13px;
+  gap: 4px;
+  color: rgb(29, 29, 29);
+}
+
+.cardContentLine {
+  display: flex;
+  gap: 8px;
+}
+
+.cardContentLine span {
+  align-content: center;
+  font-size: 11px;
+}

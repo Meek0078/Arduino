@@ -1,0 +1,15 @@
+[Unit]
+Description=Dashboard API (FastAPI + Uvicorn)
+After=network.target
+
+[Service]
+EnvironmentFile=/opt/vergiss_mein_nicht_api/.env
+WorkingDirectory=/opt/vergiss_mein_nicht_api
+ExecStart=/opt/vergiss_mein_nicht_api/venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2
+User=vergiss_mein_nicht_api
+Group=vergiss_mein_nicht_api
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

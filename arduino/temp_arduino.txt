@@ -1,0 +1,33 @@
+#include <SoftwareSerial.h>
+#include <DHT.h>
+
+#define DHTPIN 7
+#define DHTTYPE DHT11
+
+DHT dht(DHTPIN, DHTTYPE);
+SoftwareSerial BT(10, 11); // TX, RX
+
+
+void setup() {
+  Serial.begin(115200);
+  BT.begin(9600);  
+  dht.begin();
+}
+
+
+void loop() {
+  if (BT.available()) {
+    String request = BT.readStringUntil('\n'); // Read until newline
+    request.trim(); // Remove any whitespace/newlines
+
+    if (request == "GET") { // Python sends "GET" to request data
+      float h = dht.readHumidity();
+      float t = dht.readTemperature();
+
+      // Send response as "humidity,temperature\n"
+      BT.print(h);
+      BT.print(",");
+      BT.println(t);
+    }
+  }
+}

@@ -1,0 +1,26 @@
+#include <SoftwareSerial.h>
+
+
+SoftwareSerial BT(10, 11); // TX, RX
+
+void setup() {
+  Serial.begin(115200);
+  BT.begin(9600);  
+}
+
+
+void loop() {
+  if (scale.is_ready()) {
+    if (BT.available()) {
+      String request = BT.readStringUntil('\n'); // Read until newline
+      request.trim();
+
+      if (request == "GET") { // Python sends "GET" to request data
+        float weight = scale.get_units(10);
+
+        BT.print(weight);
+        BT.println();
+      }
+    }
+  }
+}
